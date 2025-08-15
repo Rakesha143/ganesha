@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Appu Portfolio</title>
+<style>
+body{font-family:Arial; margin:0; padding:0; scroll-behavior:smooth;}
+.gallery{display:flex; flex-wrap:wrap; gap:15px; justify-content:center; margin:50px 0;}
+.gallery img{width:250px; height:150px; object-fit:cover; border-radius:10px; cursor:pointer; transition:0.3s;}
+.gallery img:hover{transform:scale(1.1);}
+.lightbox{display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); justify-content:center; align-items:center; z-index:1000;}
+.lightbox-img{max-width:90%; max-height:90%; border-radius:10px;}
+.close{position:absolute; top:20px; right:30px; font-size:40px; color:#fff; cursor:pointer;}
+</style>
+</head>
+<body>
+
+<h1 style="text-align:center; margin-top:20px;">Appu Portfolio</h1>
+
+<div class="gallery">
+  <img src="https://picsum.photos/id/1011/250/150" alt="Portfolio 1">
+  <img src="https://picsum.photos/id/1012/250/150" alt="Portfolio 2">
+  <img src="https://picsum.photos/id/1013/250/150" alt="Portfolio 3">
+  <img src="https://picsum.photos/id/1015/250/150" alt="Portfolio 4">
+  <img src="https://picsum.photos/id/1016/250/150" alt="Portfolio 5">
+  <img src="https://picsum.photos/id/1020/250/150" alt="Portfolio 6">
+  <img src="https://picsum.photos/id/1024/250/150" alt="Portfolio 7">
+  <img src="https://picsum.photos/id/1027/250/150" alt="Portfolio 8">
+  <img src="https://picsum.photos/id/1031/250/150" alt="Portfolio 9">
+</div>
+
+<div class="lightbox" id="lightbox">
+  <span class="close">&times;</span>
+  <img class="lightbox-img" src="" alt="Full Image">
+</div>
+
+<script>
+const images = document.querySelectorAll('.gallery img');
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.querySelector('.lightbox-img');
+const closeBtn = document.querySelector('.close');
+
+images.forEach(img=>{
+  img.addEventListener('click', ()=>{
+    lightbox.style.display='flex';
+    lightboxImg.src=img.src;
+  });
+});
+
+closeBtn.addEventListener('click', ()=>{
+  lightbox.style.display='none';
+});
+
+lightbox.addEventListener('click', e=>{
+  if(e.target===lightbox) lightbox.style.display='none';
+});
+</script>
+
+</body>
+</html>
